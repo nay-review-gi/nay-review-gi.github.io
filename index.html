@@ -69,9 +69,13 @@ section{padding-block:44px 8px}
 .body p{margin:0;color:var(--soft);font-size:15px}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
 .meta span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;border:1.5px solid var(--line)}
-.price{font-weight:900;font-size:21px;color:var(--tomato)}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.price{align-self:flex-start;display:inline-flex;align-items:baseline;gap:6px;color:var(--ink);background:var(--lemon2);padding:6px 12px;border-radius:99px}
+.price::before{content:'💰';align-self:center}
+.price .amt{font-weight:800;font-size:15px}
+.price .unit{font-weight:600;font-size:12px;opacity:.6}
 @media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,15,5,.04),0 16px 34px -14px rgba(20,15,5,.22)}}
-.go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none}
+.go{display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none}
 .feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
 .feat .art{height:auto;min-height:200px;font-size:96px}
 @media(max-width:640px){.feat{grid-template-columns:1fr}.feat .art{min-height:150px;font-size:76px}}
@@ -81,7 +85,7 @@ section{padding-block:44px 8px}
 .group{margin-top:22px}
 @media(max-width:640px){.card:not(.feat) .art{height:84px;font-size:44px}}.group:first-child{margin-top:0}
 .group h3{font-size:21px;font-weight:800;margin-bottom:10px}
-.links{margin-top:auto;display:grid;gap:8px}.links .go{margin-top:0}
+.links{display:grid;gap:8px}
 .note{font-size:13px;color:var(--soft);margin-top:14px}
 
 /* taobao */
@@ -113,7 +117,7 @@ footer a{justify-self:start;display:flex;align-items:center;min-height:48px;padd
 <div class="tiles">
 <a href="#food"><i>🍕</i><b>Ăn gì</b><span>Quán ngon đã thử</span></a>
 <a href="#cafe"><i>☕</i><b>Cafe</b><span>Làm việc & sống ảo</span></a>
-<a href="#shopee"><i>🛍</i><b>Đồ Shopee</b><span>Món mình mặc thật</span></a>
+<a href="#shopee"><i>🛍</i><b>Đồ Shopee</b><span>Đồ mình chọn & dùng</span></a>
 <a href="#taobao"><i>📦</i><b>Order Taobao</b><span>Mình đặt giúp bạn</span></a>
 </div>
 </div>
@@ -131,7 +135,7 @@ footer a{justify-self:start;display:flex;align-items:center;min-height:48px;padd
 </div></section>
 
 <section id="shopee"><div class="wrap">
-<div class="head"><div><h2>Nay mặc gì trên Shopee?</h2><p>Món mình mặc và dùng thật, có sẵn trên Shopee. Bấm là tới thẳng trang mua.</p></div><span class="tag">Link affiliate</span></div>
+<div class="head"><div><h2>Nay mặc gì trên Shopee?</h2><p>Đồ mình mặc thật, có món đang săn tìm giúp bạn — đều có sẵn trên Shopee. Bấm là tới thẳng trang mua.</p></div><span class="tag">Link affiliate</span></div>
 <div id="g-shopee"></div>
 <p class="note">Các link trong mục này là link affiliate: mình nhận chút hoa hồng khi bạn mua, giá bạn trả không đổi.</p>
 </div></section>
@@ -180,7 +184,7 @@ const shopee=[
 {i:'🛍️',c:'#fff3a8',t:'Nhỏ xinh linh tinh',d:'Các món khác, cập nhật liên tục.',p:'',u:S+'1BKnTNqgf1',photo:'photos/linh-tinh.jpg'}]}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const card=(x,b)=>`<article class="card${x.feat?' feat':''}"><div class="art" style="${x.photo?`background-image:url('${esc(x.photo)}');background-size:cover;background-position:${x.pos||'center'}`:`background:${x.c}`}" aria-hidden="true">${x.hot?`<span class="hot">${x.hotIcon||'🔥'} ${esc(x.hot)}</span>`:''}${x.photo?'':x.i}</div><div class="body"><h4>${esc(x.t)}</h4>${x.m&&x.m.length?`<div class="meta">${x.m.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}<p>${esc(x.d)}</p>${x.p?`<div class="price">${esc(x.p)}</div>`:''}${x.links?`<div class="links">${x.links.map(l=>`<a class="go" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.b)} →</a>`).join('')}</div>`:`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.b||b)} →</a>`}</div></article>`;
+const card=(x,b)=>`<article class="card${x.feat?' feat':''}"><div class="art" style="${x.photo?`background-image:url('${esc(x.photo)}');background-size:cover;background-position:${x.pos||'center'}`:`background:${x.c}`}" aria-hidden="true">${x.hot?`<span class="hot">${x.hotIcon||'🔥'} ${esc(x.hot)}</span>`:''}${x.photo?'':x.i}</div><div class="body"><h4>${esc(x.t)}</h4>${x.m&&x.m.length?`<div class="meta">${x.m.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}<p>${esc(x.d)}</p><div class="foot">${x.p?`<div class="price">${(()=>{const parts=x.p.split(/\s*\/\s*/);return parts.length===2?`<span class="amt">${esc(parts[0])}</span><span class="unit">/${esc(parts[1])}</span>`:`<span class="amt">${esc(x.p)}</span>`;})()}</div>`:''}${x.links?`<div class="links">${x.links.map(l=>`<a class="go" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.b)} →</a>`).join('')}</div>`:`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.b||b)} →</a>`}</div></div></article>`;
 document.getElementById('g-food').innerHTML=food.map(x=>card(x,'Đọc review')).join('');
 document.getElementById('g-cafe').innerHTML=[...new Set(cafe.map(x=>x.g))].map(g=>`<div class="group"><h3>${esc(g)}</h3><div class="grid">${cafe.filter(x=>x.g===g).map(x=>card(x,'Đọc review')).join('')}</div></div>`).join('');
 document.getElementById('g-shopee').innerHTML=shopee.map(g=>`<div class="group"><h3>${esc(g.g)}</h3><div class="grid">${g.items.map(x=>card(x,'Mua trên Shopee')).join('')}</div></div>`).join('');
