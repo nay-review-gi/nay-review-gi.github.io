@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nay review gì?</title>
+<meta name="claude:search" content="Trang tổng hợp review quán ăn, quán cafe Sài Gòn và Đà Lạt, kèm dịch vụ order Taobao và đồ Shopee có link mua. Người xem chọn nhanh mục Ăn gì, Cafe, Order Taobao hoặc Đồ Shopee, lọc quán theo thành phố và bấm sang bài review trên Threads. Giao diện vàng chanh, thẻ lớn dễ bấm, làm cho điện thoại trước, giống trang link in bio mở rộng.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Be+Vietnam+Pro:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#faf3e6;--lemon:#d9a441;--lemon2:#f0dca0;--ink:#2b2118;--soft:#7a6a52;--card:#fffaf0;--line:#e8dcc2;--tomato:#b2503e;--leaf:#3c5a34;--mustard:#c98a2e;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,h4{line-height:1.1;margin:0;font-weight:700;font-family:"Fraunces",ui-serif,Georgia,serif;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:calc(16px + var(--sl)) calc(16px + var(--sr))}
+.scroll{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.scroll::-webkit-scrollbar{display:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--ink);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+nav .wrap{display:flex;align-items:center;gap:12px;height:58px}
+nav b{font-weight:900;font-size:17px;white-space:nowrap}
+nav .scroll{display:flex;gap:6px;margin-left:auto}
+nav .scroll a{flex:none;text-decoration:none;padding:0 14px;border-radius:99px;font-weight:700;font-size:15px;min-height:44px;display:flex;align-items:center;white-space:nowrap;border:1.5px solid transparent}
+nav .scroll a.on{background:transparent;border-color:var(--tomato);color:var(--tomato)}
+@media(max-width:640px){nav b{display:none}nav .scroll{margin-left:0}}
+
+/* hero */
+.hero{background:var(--bg);color:var(--ink);position:relative;overflow:hidden}
+.hero-illus{width:100%;max-width:534px;height:auto;display:block;margin:0 auto}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding-block:36px 40px;position:relative;z-index:1}
+.hero h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.02em}
+.hero p{font-size:17px;max-width:38ch;margin:12px 0 20px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tiles a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--ink);color:var(--bg);border-radius:20px;padding:16px;min-height:96px}
+.tiles a:nth-child(1){background:var(--tomato);color:#fff}
+.tiles a:nth-child(2){background:var(--leaf);color:#fff}
+.tiles a:nth-child(3){background:var(--mustard);color:#fff}
+.tiles b{font-size:20px;font-weight:900}
+.tiles span{font-size:14px;opacity:.85}
+.tiles i{font-style:normal;font-size:26px;line-height:1}
+.hero svg{width:100%;height:auto;max-height:380px}
+@media(max-width:720px){.hero .wrap{grid-template-columns:1fr;padding-block:22px 26px;gap:0}.hero svg{display:none}.hero p{margin:8px 0 16px;font-size:16px}}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.snow span{position:absolute;top:-10px;color:#f2f7f4;text-shadow:0 1px 3px rgba(43,33,24,.2);-webkit-text-stroke:1px rgba(43,33,24,.12);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(115vh)}}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 20px}
+.stat-pill{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-weight:800;font-size:14px;border:1.5px solid transparent;cursor:pointer;font-family:inherit}
+button.stat-pill:active{opacity:.8}
+#stat-count{background:var(--leaf);color:#fff}
+#share-btn{background:transparent;border-color:var(--ink);color:var(--ink)}
+
+/* sections */
+section{padding-block:44px 8px}
+.head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 20px;margin-bottom:18px}
+.head h2{font-size:clamp(30px,5vw,46px);letter-spacing:-.02em}
+.head p{margin:6px 0 0;color:var(--soft);max-width:56ch}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;background:var(--lemon);color:#1d1a14}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 2px rgba(20,15,5,.03),0 10px 28px -12px rgba(20,15,5,.14);transition:transform .18s ease,box-shadow .18s ease}
+.art{height:120px;display:grid;place-items:center;font-size:56px;position:relative}
+.art .hot{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--lemon2);font-size:13px;font-weight:800;padding:4px 10px;border-radius:99px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h4{font-size:19px;font-weight:800;line-height:1.25}
+.body p{margin:0;color:var(--soft);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;border:1.5px solid var(--line)}
+.price{font-weight:900;font-size:21px;color:var(--tomato)}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 2px 4px rgba(20,15,5,.04),0 16px 34px -14px rgba(20,15,5,.22)}}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;min-height:46px;padding:0 18px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:800;text-decoration:none}
+.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.feat .art{height:auto;min-height:200px;font-size:96px}
+@media(max-width:640px){.feat{grid-template-columns:1fr}.feat .art{min-height:150px;font-size:76px}}
+.chips{display:flex;gap:8px;margin-bottom:14px}
+.chips button{flex:none;font:inherit;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.group{margin-top:22px}
+@media(max-width:640px){.card:not(.feat) .art{height:84px;font-size:44px}}.group:first-child{margin-top:0}
+.group h3{font-size:21px;font-weight:800;margin-bottom:10px}
+.links{margin-top:auto;display:grid;gap:8px}.links .go{margin-top:0}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+
+/* taobao */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
+.steps li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--tomato);color:#fff;font-weight:900;font-size:18px}
+.steps b{font-size:17px}
+.steps span{color:var(--soft);font-size:15px}
+.cta{margin-top:16px;background:var(--ink);color:var(--bg);border-radius:22px;padding:20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.cta h3{font-size:21px}
+.cta a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--lemon);color:#1d1a14;font-weight:800;text-decoration:none}
+@media(max-width:640px){.cta a{flex:1 1 100%}}
+
+footer{background:var(--ink);color:var(--bg);margin-top:48px}
+footer .wrap{padding-block:36px calc(36px + env(safe-area-inset-bottom,0px));display:grid;gap:14px}
+footer h2{font-size:clamp(26px,4vw,38px)}
+footer a{justify-self:start;display:flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;background:var(--lemon);color:#1d1a14;font-weight:800;text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>🍋 Nay review gì?</b><div class="scroll" id="nav"><a href="#food">🍕 Ăn gì</a><a href="#cafe">☕ Cafe</a><a href="#shopee">🛍 Đồ Shopee</a><a href="#taobao">📦 Order Taobao</a></div></div></nav>
+
+<header class="hero"><div class="snow" id="snow" aria-hidden="true"></div><div class="wrap">
+<div>
+<h1>Nay review gì?</h1>
+<p id="intro-text">Hi, mình là Chút Chanh 🍋 Ở Sài Gòn, mê ăn, mê cafe và hay xách balo đi chơi. Mình thích gì review đó. Cùng dạo một vòng trang nhỏ của mình nha.</p>
+<div class="hero-meta"><span class="stat-pill" id="stat-count"></span><button class="stat-pill" id="share-btn" type="button">🔗 Chia sẻ trang</button></div>
+<div class="tiles">
+<a href="#food"><i>🍕</i><b>Ăn gì</b><span>Quán ngon đã thử</span></a>
+<a href="#cafe"><i>☕</i><b>Cafe</b><span>Làm việc & sống ảo</span></a>
+<a href="#shopee"><i>🛍</i><b>Đồ Shopee</b><span>Món mình mặc thật</span></a>
+<a href="#taobao"><i>📦</i><b>Order Taobao</b><span>Mình đặt giúp bạn</span></a>
+</div>
+</div>
+<img class="hero-illus" src="photos/hero-illustration.png" alt="Minh họa chanh, cà phê đá và bánh phong cách vintage">
+</div></header>
+
+<section id="food"><div class="wrap">
+<div class="head"><div><h2>Nay ăn gì?</h2><p>Những quán mình đã ăn và muốn quay lại. Bấm để đọc review đầy đủ trên Threads.</p></div><span class="tag">Review thật</span></div>
+<div class="grid" id="g-food"></div>
+</div></section>
+
+<section id="cafe"><div class="wrap">
+<div class="head"><div><h2>Nay cafe gì?</h2><p>Chia theo mục đích: cần chỗ yên để ngồi làm việc, hay đi để chụp ảnh sống ảo. Có giá, có khu để bạn chọn nhanh.</p></div></div>
+<div id="g-cafe"></div>
+</div></section>
+
+<section id="shopee"><div class="wrap">
+<div class="head"><div><h2>Nay mặc gì trên Shopee?</h2><p>Món mình mặc và dùng thật, có sẵn trên Shopee. Bấm là tới thẳng trang mua.</p></div><span class="tag">Link affiliate</span></div>
+<div id="g-shopee"></div>
+<p class="note">Các link trong mục này là link affiliate: mình nhận chút hoa hồng khi bạn mua, giá bạn trả không đổi.</p>
+</div></section>
+
+<section id="taobao"><div class="wrap">
+<div class="head"><div><h2>Nay order gì trên Taobao?</h2><p>Thấy món nào trên Taobao mà ngại tự đặt? Gửi mình, mình lo từ đặt hàng tới lúc hàng về tay bạn.</p></div><span class="tag">Dịch vụ của mình</span></div>
+<ol class="steps">
+<li><b>Gửi link hoặc ảnh</b><span>Gửi link Taobao hoặc ảnh món bạn thích, kèm size và màu.</span></li>
+<li><b>Mình báo giá</b><span>Mình kiểm tra hàng và báo tổng tiền về tới tay bạn.</span></li>
+<li><b>Chốt đơn</b><span>Bạn đồng ý giá thì mình đặt hàng ngay.</span></li>
+<li><b>Nhận hàng</b><span>Hàng về Việt Nam, mình giao tới bạn.</span></li>
+</ol>
+<div class="head" style="margin-top:26px"><div><h3 style="font-size:21px;font-weight:800">🧥 Đang săn giúp bạn</h3><p style="margin:4px 0 0;color:var(--soft)">Món mình đang mê, lặn Taobao tìm và rủ mọi người order chung cho rẻ ship.</p></div></div>
+<div class="grid" id="g-hunt"></div>
+<p class="note" id="taobao-info"></p>
+<div class="cta"><h3>Muốn order món nào? Nhắn mình nha</h3><a href="https://www.threads.com/@chut_chanh">Nhắn tin qua Threads</a></div>
+</div></section>
+
+<footer><div class="wrap">
+<h2>Follow để không lỡ quán mới, món mới</h2>
+<a href="https://www.threads.com/@chut_chanh">Threads @chut_chanh</a>
+</div></footer>
+
+<script>
+{
+const S='https://s.shopee.vn/', T='https://www.threads.com/@chut_chanh/post/';
+// Dữ liệu đồng bộ từ Google Sheet “Dữ liệu Nay review gì” — cập nhật Sheet rồi nhờ mình đồng bộ lại trang.
+const food=[
+{i:'🍕',c:'#ffe0b8',hot:'26,5K lượt xem',t:'Into The Wild Pizzeria | Đà Lạt',d:'Top 1 pizza của mình: nướng than thủ công nên thơm mùi khói, khoai tây chiên còn mlem hơn, quán có cả "hoàng thượng". Món signature là gà lá é.',m:['📍 Đà Lạt','Nên đặt bàn trước','Đi đông người gọi được nhiều món hơn'],links:[{b:'Đọc review',u:T+'DhKTDpoEdd9'},{b:'📍 Xem trên Google Maps',u:'https://share.google/rU8MURWowCIQfUJua'}],photo:'photos/pizza.jpg',feat:1}
+];
+const cafe=[
+{g:'💻 Cafe làm việc',i:'💻',c:'#d9e4d0',t:'Bean There Coffee',d:'Không gian yên tĩnh, nhiều bạn book cả phòng meeting riêng. Chi nhánh này ít chỗ ngồi ngoài trời.',m:['📍 Quận 10'],p:'~65k/ly',hot:'Đang mùa Noel',hotIcon:'🎄',links:[{b:'Đọc review',u:T+'Dg0LG_pkad_'},{b:'📍 Xem trên Google Maps',u:'https://share.google/SsgjjYqtJtX3haouJ'}],photo:'photos/bean-there.jpg'},
+{g:'💻 Cafe làm việc',i:'🕯️',c:'#efe0cc',t:'Blanca',d:'Trang trí Noel nhẹ nhàng, ngồi chill vừa làm vừa tâm sự mà không ồn.',m:['📍 Phú Nhuận · Phan Xích Long'],p:'55k–65k/ly',hot:'Đang mùa Noel',hotIcon:'🎄',links:[{b:'Đọc review',u:T+'Dg2tWHpkia7'},{b:'📍 Xem trên Google Maps',u:'https://share.google/3tEXteGYJRdh2SLSH'}],photo:'photos/blanca.jpg'},
+{g:'📸 Cafe sống ảo',i:'🎄',c:'#f6d0d0',t:'So Far So Good',d:'Chỗ chụp hình Noel cho ai ở gần Nguyễn Xí, Nơ Trang Long, Đặng Thùy Trâm.',m:['📍 Bình Thạnh'],p:'Từ 55k/ly',hot:'Đang mùa Noel',hotIcon:'🎄',links:[{b:'Đọc review',u:T+'DgpwR0qEdU3'},{b:'📍 Xem trên Google Maps',u:'https://share.google/cERyMQLWtDRWrNz1z'}],photo:'photos/so-far-so-good.jpg'},
+{g:'📸 Cafe sống ảo',i:'🌇',c:'#e6d3c0',t:"SOFE'",d:'Nói thật thì nước không có gì đặc sắc, đi chủ yếu vì view xịn: ngồi ngắm và chụp ảnh là đáng.',m:['📍 Quận 7 · Trần Xuân Soạn'],p:'Từ 55k/ly',hot:'Đang mùa Noel',hotIcon:'🎄',links:[{b:'Đọc review',u:T+'DhIXR-mkcoh'},{b:'📍 Xem trên Google Maps',u:'https://share.google/MsEAeo6PElEkqBV5O'}],photo:'photos/sofe.jpg'}
+];
+const hunting=[
+{i:'🧥',c:'#dce6f7',t:'Áo khoác navy kiểu Chaeryeong ITZY',d:'Mê quả áo xanh navy như Chaeryeong ITZY mặc nên lặn Taobao tìm bằng được, đang tìm người order chung cho đỡ phí ship. Thích thì nhắn mình nha!',m:['📌 Ai muốn Order nhắn mình'],links:[{b:'Xem bài gốc trên Threads',u:'https://www.threads.com/share/IKbrgGfsi'}],photo:'photos/ao-navy-itzy.jpg',pos:'top'}
+];
+const shopee=[
+{g:'Đồ đi Đà Lạt',items:[{i:'🧶',c:'#f4d9c6',t:'Set len dày dặn',d:'Nguyên set áo + quần, chất dày, trời lạnh vẫn ấm. Feedback tốt.',p:'400k / set',u:S+'2LaonAkq2b',photo:'photos/set-len.jpg',pos:'center 25%'}]},
+{g:'Đu trend',items:[
+{i:'🏮',c:'#ffd6cc',t:'Sườn Xám Đầm Liền Nữ Cổ Đính Lá Cành Nhung Cổ Điển Dáng Ôm Đẹp',d:'Mặc đi chơi Tết hay chụp ảnh đều xinh. Có nhiều mẫu, bấm từng nút để xem.',p:'Từ 250k',links:[{b:'Mẫu 1 · 250k',u:S+'W94Jp3nOw'},{b:'Mẫu 2 · slay',u:S+'30qNAP5Gis'},{b:'Mẫu 3',u:S+'AAJYELlCmZ'}],photo:'photos/suon-xam-dam-lien.jpg',pos:'top'}]},
+{g:'Đồ mình đang mê',items:[
+{i:'💄',c:'#fde2d8',t:'Túi đựng makeup xinh',d:'Nhỏ gọn, xinh, bỏ túi đi chơi tiện.',p:'',u:S+'6L6hbbbzHL',photo:'photos/makeup-bag.jpg'},
+{i:'🛍️',c:'#fff3a8',t:'Nhỏ xinh linh tinh',d:'Các món khác, cập nhật liên tục.',p:'',u:S+'1BKnTNqgf1',photo:'photos/linh-tinh.jpg'}]}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const card=(x,b)=>`<article class="card${x.feat?' feat':''}"><div class="art" style="${x.photo?`background-image:url('${esc(x.photo)}');background-size:cover;background-position:${x.pos||'center'}`:`background:${x.c}`}" aria-hidden="true">${x.hot?`<span class="hot">${x.hotIcon||'🔥'} ${esc(x.hot)}</span>`:''}${x.photo?'':x.i}</div><div class="body"><h4>${esc(x.t)}</h4>${x.m&&x.m.length?`<div class="meta">${x.m.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}<p>${esc(x.d)}</p>${x.p?`<div class="price">${esc(x.p)}</div>`:''}${x.links?`<div class="links">${x.links.map(l=>`<a class="go" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.b)} →</a>`).join('')}</div>`:`<a class="go" href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.b||b)} →</a>`}</div></article>`;
+document.getElementById('g-food').innerHTML=food.map(x=>card(x,'Đọc review')).join('');
+document.getElementById('g-cafe').innerHTML=[...new Set(cafe.map(x=>x.g))].map(g=>`<div class="group"><h3>${esc(g)}</h3><div class="grid">${cafe.filter(x=>x.g===g).map(x=>card(x,'Đọc review')).join('')}</div></div>`).join('');
+document.getElementById('g-shopee').innerHTML=shopee.map(g=>`<div class="group"><h3>${esc(g.g)}</h3><div class="grid">${g.items.map(x=>card(x,'Mua trên Shopee')).join('')}</div></div>`).join('');
+document.getElementById('g-hunt').innerHTML=hunting.map(x=>card(x,'Xem thêm')).join('');
+const statEl=document.getElementById('stat-count');if(statEl)statEl.textContent=`✅ Đã review ${food.length+cafe.length} chỗ ăn & cafe`;
+const shareBtn=document.getElementById('share-btn');if(shareBtn)shareBtn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(location.href);shareBtn.textContent='✅ Đã copy link!';setTimeout(()=>shareBtn.textContent='🔗 Chia sẻ trang',1800);}catch(e){}});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const snow=document.getElementById('snow');if(snow)for(let i=0;i<18;i++){const s=document.createElement('span');s.textContent='❄';s.style.left=(Math.random()*100)+'%';s.style.fontSize=(18+Math.random()*18).toFixed(0)+'px';s.style.animationDuration=(8+Math.random()*10).toFixed(1)+'s';s.style.animationDelay='-'+(Math.random()*10).toFixed(1)+'s';s.style.opacity=(0.4+Math.random()*0.5).toFixed(2);snow.appendChild(s);}}
+const links=[...document.querySelectorAll('#nav a')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));const on=links.find(a=>a.classList.contains('on'));on&&on.parentElement.scrollTo({left:on.offsetLeft-16,behavior:'smooth'});}}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>io.observe(s));
+addEventListener('claude:export',e=>{
+e.detail.setRows('#g-cafe',cafe.map(x=>({'Nhóm':x.g,'Quán':x.t,'Nơi':(x.m&&x.m[0])||'','Giá':x.p||'','Mô tả':x.d,'Link':(x.links&&x.links[0].u)||x.u||''})));
+e.detail.setRows('#g-shopee',shopee.flatMap(g=>g.items.map(x=>({'Nhóm':g.g,'Tên':x.t,'Mô tả':x.d,'Giá':x.p,'Link':x.links?x.links.map(l=>l.u).join(' '):x.u}))));
+});
+}
+</script>
+</body>
+</html>
