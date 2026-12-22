@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nay-review-gi.github.io/sitemap.xml
